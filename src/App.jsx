@@ -1,38 +1,38 @@
+import { useEffect, useState } from "react";
 import festivalLogo from "../images/PanAfrican Theatre Festival.jpeg";
+
+const imageUrl = (filename) => new URL(`../images/${filename}`, import.meta.url).href;
 
 const highlights = [
   {
     title: "Main Stage Performances",
     description:
       "Curated productions from Ghana, across Africa, and the diaspora.",
-    image:
-      "https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=1200&q=80"
+    image: imageUrl("ITC-183.jpg")
   },
   {
     title: "Workshops and Masterclasses",
     description:
       "Acting, directing, dramaturgy, digital performance, and monetisation.",
-    image:
-      "https://images.unsplash.com/photo-1497032205916-ac775f0649ae?auto=format&fit=crop&w=1200&q=80"
+    image: imageUrl("ITC-147.jpg")
   },
   {
     title: "Panels and Conversations",
     description:
       "Policy, identity, sustainability, and the future of theatre in Africa.",
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
+    image: imageUrl("ITC-122.jpg")
   }
 ];
 
 const galleryPhotos = [
-  "photo-1511671782779-c97d3d27a1d4",
-  "photo-1470229722913-7c0e2dbbafd3",
-  "photo-1497032205916-ac775f0649ae",
-  "photo-1506157786151-b8491531f063",
-  "photo-1503095396549-807759245b35",
-  "photo-1500530855697-b586d89ba3ee",
-  "photo-1524985069026-dd778a71c7b4",
-  "photo-1500534314209-a25ddb2bd429"
+  imageUrl("ITC-1.jpg"),
+  imageUrl("ITC-3.jpg"),
+  imageUrl("ITC-7.jpg"),
+  imageUrl("ITC-33.jpg"),
+  imageUrl("ITC-35.jpg"),
+  imageUrl("ITC-51.jpg"),
+  imageUrl("ITC-60.jpg"),
+  imageUrl("ITC-83.jpg")
 ];
 
 const impactItems = [
@@ -53,27 +53,56 @@ const impactItems = [
   }
 ];
 
+const motifTiles = Array.from({ length: 14 }, (_, index) => index);
+
+const heroSlides = [
+  {
+    src: imageUrl("ITC-204.jpg"),
+    label: "Festival performance image one"
+  },
+  {
+    src: imageUrl("ITC-170.jpg"),
+    label: "Festival performance image two"
+  },
+  {
+    src: imageUrl("ITC-154.jpg"),
+    label: "Festival performance image three"
+  },
+  {
+    src: imageUrl("ITC-83.jpg"),
+    label: "Festival performance image four"
+  }
+];
+
 export default function App() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((currentSlide) => (currentSlide + 1) % heroSlides.length);
+    }, 4800);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, []);
+
   return (
     <div className="site-shell">
       <header className="hero">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="hero-video"
-          poster="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1600&q=80"
-        >
-          <source
-            src="https://cdn.coverr.co/videos/coverr-empty-theater-stage-1576/1080p.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <div className="hero-overlay" />
+        <div className="hero-slider" aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <img
+              key={slide.label}
+              className={`hero-slide ${index === activeSlide ? "is-active" : ""}`}
+              src={slide.src}
+              alt=""
+            />
+          ))}
+        </div>
+        <div className="hero-gradient" />
         <img
-          className="hero-logo reveal"
+          className="hero-logo-corner reveal"
           src={festivalLogo}
           alt="Pan-African Theatre Festival logo"
         />
@@ -90,6 +119,36 @@ export default function App() {
             <button className="btn btn-ghost" type="button">
               Watch Trailer
             </button>
+          </div>
+        </div>
+        <div className="hero-slider-dots" role="group" aria-label="Hero slide navigation">
+          {heroSlides.map((slide, index) => (
+            <button
+              key={`dot-${slide.label}`}
+              className={`hero-slider-dot ${index === activeSlide ? "is-active" : ""}`}
+              type="button"
+              onClick={() => setActiveSlide(index)}
+              aria-label={`Show slide ${index + 1}`}
+              aria-pressed={index === activeSlide}
+            />
+          ))}
+        </div>
+        <div className="motif-band" aria-hidden="true">
+          <div className="motif-row">
+            {motifTiles.map((tile) => (
+              <span
+                key={`top-${tile}`}
+                className={`motif ${tile % 3 === 0 ? "motif-gold" : "motif-light"}`}
+              />
+            ))}
+          </div>
+          <div className="motif-row motif-row-shift">
+            {motifTiles.map((tile) => (
+              <span
+                key={`bottom-${tile}`}
+                className={`motif ${tile % 3 === 1 ? "motif-gold" : "motif-light"}`}
+              />
+            ))}
           </div>
         </div>
       </header>
@@ -112,19 +171,19 @@ export default function App() {
             </div>
             <div className="photo-grid">
               <img
-                src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=80"
+                src={imageUrl("ITC-35.jpg")}
                 alt="Audience at a theatre performance"
               />
               <img
-                src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80"
+                src={imageUrl("ITC-51.jpg")}
                 alt="Stage lighting during a production"
               />
               <img
-                src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80"
+                src={imageUrl("ITC-60.jpg")}
                 alt="Performance in motion under dramatic lights"
               />
               <img
-                src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80"
+                src={imageUrl("ITC-33.jpg")}
                 alt="Crowd at a creative event"
               />
             </div>
@@ -177,7 +236,7 @@ export default function App() {
               {galleryPhotos.map((id) => (
                 <img
                   key={id}
-                  src={`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`}
+                  src={id}
                   alt="Festival memory"
                 />
               ))}
